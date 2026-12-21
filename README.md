@@ -1,211 +1,185 @@
-# ThermoPrint dla Cardputer Zero
+# ThermoPrint for Cardputer Zero
 
-Natywna aplikacja graficzna LVGL 9.5 (ekran 320 x 170, Linux framebuffer,
-klawiatura, bez dotyku) do drukowania tekstu i obrazów na drukarce etykiet
-Fichero D11S oraz drukarkach rolkowych Cat. Uruchamiana z APPLaunch.
+Native LVGL 9.5 graphical application (320 x 170 display, Linux framebuffer,
+keyboard only, no touch) for printing text and images on the Fichero D11S
+label printer and Cat roll printers. Launched from APPLaunch.
 
-## Co robi
+## Features
 
-- Edytor tekstu z klawiatury oraz wczytywanie plików tekstowych (UTF-8,
-  awaryjnie CP1250; BOM i CRLF są normalizowane).
-- Wyrównanie lewo/środek/prawo, cztery rodziny czcionek DejaVu (Sans, Sans
-  Condensed, Sans Mono, Serif) w wersji zwykłej i pogrubionej, trzy rozmiary,
-  liczba kopii 1-9.
-- Etykiety Fichero D11S 30 x 14 mm, 50 x 14 mm oraz własna długość w mm
-  (20-120 mm), orientacja dłuższą/krótszą krawędzią, typ nośnika (przerwa,
-  czarny znacznik, ciągły), paginacja i podgląd kolejnych stron.
-- Obrazy PNG, JPG i BMP: dopasowanie contain/cover, obrót 0/90/180/270,
-  jasność, kontrast, negatyw, próg oraz dithering: Floyd-Steinberg, Atkinson,
-  halftone, próg i brak. Filtry dotyczą tylko obrazów.
-- Drukarki: automatyczne skanowanie po uruchomieniu (ciągłe wykrywanie BLE,
-  dopóki brak połączenia; można wyłączyć w Ustawieniach), wyszukiwanie i
-  łączenie przez BlueZ D-Bus (BLE GATT) oraz RFCOMM (SPP), status, test
-  wydruku, diagnostyka i dziennik. Demo drukarki są pod diagnostyką i można je
-  ukryć w Ustawieniach.
-- Trzy motywy zmieniane na żywo: Papier na graficie (domyślny), Jasny
-  papierowy, Monochromatyczny.
-- Język polski i angielski, domyślnie z systemu, z ręcznym przełącznikiem.
-  Font UI: Inter z polskimi znakami.
-- Numer wersji widoczny w nagłówku ekranu Ustawienia oraz w `--version`.
+- Text editor with direct keyboard input and loading text files (UTF-8, CP1250
+  fallback; BOM and CRLF are normalized).
+- Left/center/right alignment, four DejaVu font families (Sans, Sans Condensed,
+  Sans Mono, Serif) in regular and bold, three sizes, 1-9 copies.
+- Fichero D11S labels 30 x 14 mm, 50 x 14 mm and custom length in mm
+  (20-120 mm), longer/shorter edge orientation, media type (gap, black mark,
+  continuous), pagination and page preview.
+- PNG, JPG and BMP images: contain/cover fit, rotation 0/90/180/270,
+  brightness, contrast, invert, threshold and dithering: Floyd-Steinberg,
+  Atkinson, halftone, threshold and none. Filters apply to images only.
+- Printers: automatic scanning at startup (continuous BLE discovery while
+  disconnected; can be disabled in Settings), search and connection over BlueZ
+  D-Bus (BLE GATT) and RFCOMM (SPP), status, test print, diagnostics and log.
+  Printer demo is available under Diagnostics and can be hidden in Settings.
+- Three themes switched live: Graphite paper (default), Light paper, Mono.
+- Polish and English, following the system language by default, with a manual
+  switch. UI font: Inter with Polish glyphs.
+- Version number shown in the Settings header and in `--version`.
 
 ## Public API
 
-Publiczny interfejs aplikacji obejmuje:
+The public interface of the application consists of:
 
-- CLI: `thermoprint [--help|-h] [--version]`; kod wyjścia `0` dla sukcesu,
-  `2` dla nieznanej opcji.
-- Zmienne środowiskowe opisane w sekcji „Konfiguracja i zmienne
-  środowiskowe”.
-- Format pliku `config.json` (UTF-8) z kluczami: `theme`, `language`,
-  `last_printer`, `browser_dir`, `autoscan`, `autoconnect`, `show_demo`, `text_font`, `text_bold`,
-  `text_size`, `text_align`, `copies`, `label_preset`, `label_custom_mm`,
-  `label_portrait`, `paper_type`, `density`, `image_fit`, `image_rotate`,
-  `image_brightness`, `image_contrast`, `image_threshold`, `image_invert`,
-  `image_dither`. Wartości liczbowe poza zakresem są przycinane do
-  dozwolonego przedziału.
+- CLI: `thermoprint [--help|-h] [--version]`; exit code `0` on success, `2` for
+  an unknown option.
+- Environment variables described in "Configuration and environment variables".
+- The `config.json` format (UTF-8) with keys: `theme`, `language`,
+  `last_printer`, `browser_dir`, `autoscan`, `autoconnect`, `show_demo`,
+  `text_font`, `text_bold`, `text_size`, `text_align`, `copies`,
+  `label_preset`, `label_custom_mm`, `label_portrait`, `paper_type`, `density`,
+  `image_fit`, `image_rotate`, `image_brightness`, `image_contrast`,
+  `image_threshold`, `image_invert`, `image_dither`. Numeric values outside the
+  allowed range are clamped.
 
-## Wersjonowanie
+## Controls
 
-Projekt stosuje Semantic Versioning 2.0.0 ([specyfikacja](https://semver.org/)).
-Jedynym źródłem wersji jest plik `VERSION`; Makefile, `--version`, nagłówek
-ekranu Ustawienia, testy i skrypty wdrożeniowe korzystają z niego. Historia
-wydań znajduje się w `CHANGELOG.md`. W fazie `0.y.z` interfejs publiczny
-może się zmieniać, a każdy wydany zestaw zmian podnosi numer MINOR (PATCH
-pozostaje 0).
-
-## Sterowanie
-
-| Klawisz | Działanie |
+| Key | Action |
 |---|---|
-| Strzałki (także QWERTY-WASD poza edytorem) | nawigacja fokusem |
-| Enter | zatwierdzenie / wybór |
-| Tab | przełączanie Edytuj / Podgląd |
-| Esc (krótko) | cofnięcie |
-| Esc (długo, >= 700 ms) | wyjście z aplikacji |
-| Ctrl+P | ekran drukowania |
-| Ctrl+O | przeglądarka tekstów lub obrazów |
-| Ctrl+S | zapis tekstu (`thermoprint.txt` na kartę SD lub do katalogu domowego) |
-| Ctrl+Space | paleta znaków specjalnych (w edytorze) |
-| Backspace | usuwanie w edytorze, poza edytorem powrót |
+| Arrows (also QWERTY-WASD outside the editor) | focus navigation |
+| Enter | confirm / select |
+| Tab | switch Edit / Preview |
+| Esc (short press) | back |
+| Esc (long press, >= 700 ms) | exit the application |
+| Ctrl+P | print screen |
+| Ctrl+O | text or image browser |
+| Ctrl+S | save text (`thermoprint.txt` to the SD card or home directory) |
+| Ctrl+Space | special character palette (in the editor) |
+| Backspace | delete in the editor, go back elsewhere |
 
-W edytorze znaki są wpisywane bezpośrednio, Enter dodaje nową linię.
-Własne kody klawiszy Cardputer Zero (strzałki, Fn, Ctrl) są w
-`platform/keypad.cpp` i wymagają potwierdzenia na urządzeniu.
+In the editor characters are typed directly and Enter inserts a new line.
+Cardputer Zero custom key codes (arrows, Fn, Ctrl) are defined in
+`platform/keypad.cpp` and require confirmation on the device.
 
-## Budowanie
+## Building
 
-Wymagania hosta: `g++`, `cmake`, `make`, `libsystemd` (nagłówki), `libbluetooth`
-(nagłówki), `python3` z PIL do regeneracji zasobów, opcjonalnie ImageMagick
-(`magick`) do konwersji zrzutów PPM na PNG.
+Host requirements: `g++`, `cmake`, `make`, `libsystemd` headers, `libbluetooth`
+headers, `python3` with PIL for regenerating assets, and optionally ImageMagick
+(`magick`) to convert PPM snapshots to PNG.
 
 ```bash
-./tools/fetch-lvgl.sh       # pobiera LVGL v9.5.0 do third_party/lvgl (raz po klonie)
-make -j                     # build hosta: build/host/bin/thermoprint
-make test                   # testy jednostkowe, protokołów, atrapy i pakowania
-make preview                # 21 zrzutów 320x170 -> build/preview/shots
-make check                  # walidacja .desktop, ikony i binarki
-make device                 # build AArch64 (wymaga toolchainu i bibliotek)
-make stage                  # drzewo pakietu w build/stage
-make deb                    # pakiet .deb w dist/
+./tools/fetch-lvgl.sh       # downloads LVGL v9.5.0 to third_party/lvgl (once per clone)
+make -j                     # host build: build/host/bin/thermoprint
+make test                   # unit, protocol, fake transport and packaging tests
+make preview                # 21 snapshots 320x170 -> build/preview/shots
+make check                  # validate .desktop, icon and binary
+make device                 # AArch64 build (needs toolchain and libraries)
+make stage                  # package tree in build/stage
+make deb                    # .deb package in dist/
 ```
 
-`third_party/lvgl/` nie jest śledzony w git; `make` uruchomi skrypt
-`tools/fetch-lvgl.sh` sam, jeśli katalogu brakuje.
+`third_party/lvgl/` is not tracked by git; `make` runs `tools/fetch-lvgl.sh`
+automatically if the directory is missing.
 
-### Build AArch64 i pakiet .deb
+### AArch64 build and .deb package
 
-Docelowe środowisko Cardputer Zero to Ubuntu 24.04 arm64 (glibc 2.39). Build
-urządzenia potrzebuje toolchainu AArch64 oraz nagłówków `libsystemd` i
-`libbluetooth` dla arm64. Lokalne ścieżki i adres urządzenia trzymamy w
-`local.env` (ignorowanym przez git). Wzór jest w `local.env.example`:
+The Cardputer Zero target runs Ubuntu 24.04 arm64 (glibc 2.39). The device build
+needs an AArch64 toolchain and arm64 headers for `libsystemd` and `libbluetooth`.
+Keep local paths and the device address in `local.env` (ignored by git). A
+template is provided in `local.env.example`:
 
 ```bash
 cp local.env.example local.env
-# wpisz w local.env:
-#   DEVICE_CROSS_COMPILE=/sciezka/do/toolchain/bin/aarch64-buildroot-linux-gnu-
-#   CROSS_SYSROOT=/sciezka/do/sysroot
+# fill in local.env:
+#   DEVICE_CROSS_COMPILE=/path/to/toolchain/bin/aarch64-buildroot-linux-gnu-
+#   CROSS_SYSROOT=/path/to/sysroot
 #   CARDPUTER_HOST=user@host
 make device
 make deb
 # dist/thermoprint_0.4.1_arm64.deb
 ```
 
-`Makefile` sam wczytuje `local.env`, więc wartości można też podać z linii
-poleceń albo przez zmienne środowiskowe. `CROSS_SYSROOT` to katalog główny z
-nagłówkami i bibliotekami arm64 (do linkowania dynamicznego `libsystemd` i
-`libbluetooth`). Bez niego Makefile linkuje statycznie (`STATIC=1`), o ile
-toolchain ma statyczne glibc.
+The `Makefile` loads `local.env` automatically, so values can also be passed on
+the command line or through environment variables. `CROSS_SYSROOT` is the root
+directory with arm64 headers and libraries (for dynamic linking against
+`libsystemd` and `libbluetooth`). Without it the Makefile links statically
+(`STATIC=1`) if the toolchain provides a static glibc.
 
-Instalacja na urządzeniu przez SSH (wymaga konta root docelowo; skrypt sam
-sprawdza architekturę i obecność APPLaunch). `tools/deploy.sh` czyta
-`CARDPUTER_HOST` z `local.env`; `--host` nadal nadpisuje wartość:
+Installation on the device over SSH (root login is required on the target; the
+script checks the architecture and APPLaunch presence itself).
+`tools/deploy.sh` reads `CARDPUTER_HOST` from `local.env`; `--host` still
+overrides it:
 
 ```bash
 tools/deploy.sh
-# albo bez przebudowy:
+# or without rebuilding:
 tools/deploy.sh --no-build
-# albo jawnie inny cel:
+# or for an explicit target:
 tools/deploy.sh --host user@host
 ```
 
-Po instalacji wpis ThermoPrint pojawia się w karuzeli APPLaunch. Skrypt
-`tools/check-launcher.sh` uruchomiony na urządzeniu pokazuje stan pakietu,
-wpisu, bibliotek, Bluetooth, framebuffera i klawiatury.
+After installation the ThermoPrint entry appears in the APPLaunch carousel.
+Running `tools/check-launcher.sh` on the device shows the package state, entry,
+libraries, Bluetooth, framebuffer and keyboard.
 
-Hostowy build LVGL używa framebuffera linuksowego (`platform/display.cpp`),
-a zrzuty ekranu generuje bezsprzętowy harness `tests/preview_screens.cpp`
-(offscreen, ten sam kod UI). Nagłówków SDL2 w środowisku nie ma.
+The host LVGL build uses the Linux framebuffer (`platform/display.cpp`), and
+snapshots are rendered by the hardware-free `tests/preview_screens.cpp` harness
+(offscreen, same UI code). No SDL2 dependency is required.
 
-### Zasoby
+### Assets
 
-`third_party/` zawiera LVGL v9.5.0 (pobierane skryptem `tools/fetch-lvgl.sh`)
-oraz biblioteki nagłówkowe `stb_image`, `stb_image_resize2` i `stb_truetype`. Czcionki druku (DejaVu) i Inter są w
-`assets/fonts/` wraz z licencjami. Ikony UI pochodzą z Lucide (ISC) i są
-generowane przez `tools/gen_icons.py`; fonty UI Inter buduje
-`tools/gen_fonts.sh`; przykłady i ikonę aplikacji generuje `tools/gen_samples.py`.
+`third_party/` contains LVGL v9.5.0 (downloaded by `tools/fetch-lvgl.sh`) and
+the `stb_image`, `stb_image_resize2` and `stb_truetype` header libraries.
+Printing fonts (DejaVu) and Inter live in `assets/fonts/` with their licenses.
+UI icons come from Lucide (ISC) and are generated by `tools/gen_icons.py`; Inter
+UI fonts are built by `tools/gen_fonts.sh`; samples and the application icon are
+generated by `tools/gen_samples.py`.
 
-## Protokoły druku
+## Printing protocols
 
-- **Fichero D11S**: na stronę `10 FF 10 00 <gęstość>`, `10 FF 84 <nośnik>`,
-  12 bajtów wybudzenia, `10 FF FE 01`, nagłówek `1D 76 30 00 0C 00 hLo hHi`,
-  wiersze 12 bajtów MSB-first, `1D 0C`, `10 FF FE 45`. Zatrzymanie: `10 FF FE 45`.
-- **Cat**: ramki `51 78 cmd 00 len 00 payload crc FF` z CRC8 z tabeli. Wiersz
-  jest kodowany RLE, gdy zajmuje <= 48 bajtów, w przeciwnym razie raw `0xA2`
-  LSB-first. Energie gęstości: 0x3000 (jasna), 0x8000 (normalna), 0xFFFF
-  (ciemna). Zatrzymanie: komenda `A6` z zerową tablicą.
+- **Fichero D11S**: per page `10 FF 10 00 <density>`, `10 FF 84 <media>`,
+  12 wake-up bytes, `10 FF FE 01`, header `1D 76 30 00 0C 00 hLo hHi`,
+  rows of 12 bytes MSB-first, `1D 0C`, `10 FF FE 45`. Stop: `10 FF FE 45`.
+- **Cat**: frames `51 78 cmd 00 len 00 payload crc FF` with CRC8 from a table.
+  A row is RLE-encoded when it fits in <= 48 bytes, otherwise raw `0xA2`
+  LSB-first. Density energies: 0x3000 (light), 0x8000 (normal), 0xFFFF (dark).
+  Stop: command `A6` with a zero array.
 
-Strumienie są porównywane bajt w bajt w `tests/test_protocols.cpp` oraz z
-atrapą w `tests/test_print_job.cpp`.
+Streams are compared byte for byte in `tests/test_protocols.cpp` and against the
+fake transport in `tests/test_print_job.cpp`.
 
-## Konfiguracja i zmienne środowiskowe
+## Configuration and environment variables
 
-- Konfiguracja: `$XDG_CONFIG_HOME/thermoprint/config.json`, awaryjnie
+- Configuration: `$XDG_CONFIG_HOME/thermoprint/config.json`, fallback
   `$HOME/.config/thermoprint/config.json`.
-- Dziennik: `$XDG_STATE_HOME/thermoprint/app.log`, awaryjnie
+- Log: `$XDG_STATE_HOME/thermoprint/app.log`, fallback
   `$HOME/.local/state/thermoprint/app.log`.
-- `THERMOPRINT_FB_DEVICE`, `LV_LINUX_FBDEV_DEVICE` - urządzenie framebuffera
-  (domyślnie `fb_st7789v` znaleziony w `/proc/fb`).
-- `THERMOPRINT_KEY_DEVICE` - urządzenie evdev klawiatury.
-- `THERMOPRINT_ASSETS` - katalog zasobów.
+- `THERMOPRINT_FB_DEVICE`, `LV_LINUX_FBDEV_DEVICE` - framebuffer device
+  (default `fb_st7789v` found in `/proc/fb`).
+- `THERMOPRINT_KEY_DEVICE` - keyboard evdev device.
+- `THERMOPRINT_ASSETS` - assets directory.
 - `THERMOPRINT_FAKE_FAULT=timeout|disconnect|error`,
-  `THERMOPRINT_FAKE_FAIL_AFTER`, `THERMOPRINT_FAKE_DELAY_MS` - symulacja błędów
-  atrapy drukarki.
+  `THERMOPRINT_FAKE_FAIL_AFTER`, `THERMOPRINT_FAKE_DELAY_MS` - fake printer
+  fault injection.
 
-## Testy
+## Tests
 
 ```bash
 make test
 ```
 
-`tests/run_tests.sh` buduje i uruchamia `test_core` (bitmapa, motywy, i18n,
-konfiguracja ze ścieżkami bez `$HOME`, dziennik, pliki tekstowe UTF-8/CP1250,
-układ tekstu, cztery rodziny czcionek, paginacja, wyrównanie, błędy czcionek,
-filtry obrazów i golden-bitmapy PBM w `tests/golden/`), `test_protocols`
-(dokładne strumienie Fichero i Cat, kopie, gęstość, nośnik, zatrzymanie) oraz
-`test_print_job` (sukces, postęp, anulowanie z komendą stop, błąd zapisu,
-rozłączenie, brak odpowiedzi, błąd renderu, ponowny start). Na końcu waliduje
-`.desktop`, ikonę 256 x 256, wrapper, wymiary zrzutów 320 x 170 oraz `--help`
-i `--version`.
+`tests/run_tests.sh` builds and runs `test_core` (bitmap, themes, i18n, config
+with paths independent of `$HOME`, log, UTF-8/CP1250 text files, text layout,
+four font families, pagination, alignment, font errors, image filters and PBM
+golden bitmaps in `tests/golden/`), `test_protocols` (exact Fichero and Cat
+streams, copies, density, media, stop) and `test_print_job` (success, progress,
+cancel with stop command, write error, disconnect, no response, render error,
+restart). Finally it validates the `.desktop` file, 256 x 256 icon, wrapper,
+320 x 170 snapshot dimensions as well as `--help` and `--version`.
 
-Aby zaktualizować golden-bitmapy po świadomej zmianie renderowania:
+To update the golden bitmaps after an intentional rendering change:
 
 ```bash
 ./build/host/tests/test_core --update-golden
 ```
 
-## Ograniczenia
-
-Warstwa transportu i protokoły są sprawdzone na atrapie oraz testach
-bajtowych. Przed publikacją nowej wersji wykonaj test na urządzeniu z
-prawdziwą drukarką (skanowanie, połączenie, wydruk tekstu i obrazu).
-
-## Pakowanie i publikacja
-
-Pliki APPLaunch: `applaunch/applications/thermoprint.desktop`,
-`applaunch/bin/run-thermoprint`, `applaunch/share/images/thermoprint.png`
-(256 x 256) oraz metadane `app-builder.json`. Zrzuty do sklepu są w
-`store/screenshots/`. Status publikacji i lista kontrolna są w `PUBLISH.md`.
-Pakiet `.deb` jest budowany lokalnie (`make deb`) i nie został jeszcze
-opublikowany w sklepie.
-
-Aplikacja nie wymaga uprawnień roota ani `sudo` i nie łączy się z siecią.
+The application requires no root privileges or `sudo` and does not connect to
+the network.
