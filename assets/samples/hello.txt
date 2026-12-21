@@ -1,0 +1,9 @@
+ThermoPrint
+Drukarka termiczna
+
+Ząbki, żółć, gęślą jaźń.
+ĄĆĘŁŃÓŚŹŻ
+ąćęłńóśźż
+
+To jest test polskich znaków
+na etykiecie 30 x 14 mm.

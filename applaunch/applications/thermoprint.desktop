@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=ThermoPrint
+Comment=Print text and images on Fichero D11S and Cat thermal printers
+Exec=bin/run-thermoprint
+Terminal=false
+Icon=share/images/thermoprint.png
+Type=Application
+Categories=Utility;

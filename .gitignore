@@ -1,0 +1,9 @@
+build/
+dist/
+AGENTS.md
+local.env
+project.md
+tools/node_modules/
+tools/pylib/
+third_party/lvgl/
+*.o

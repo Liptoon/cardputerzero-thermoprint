@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "build": true,
+    "dist": true,
+    "third_party/lvgl": true,
+    "tools/node_modules": true,
+    "tools/pylib": true
+  },
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.cStandard": "gnu17",
+  "editor.formatOnSave": false
+}

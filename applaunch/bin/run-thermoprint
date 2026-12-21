@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+APP_DIR="${APP_DIR:-/usr/share/APPLaunch}"
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -z "${THERMOPRINT_ASSETS:-}" ]; then
+    if [ -d "$APP_DIR/share/thermoprint/fonts" ]; then
+        THERMOPRINT_ASSETS="$APP_DIR/share/thermoprint"
+    elif [ -d "$SCRIPT_DIR/../../assets/fonts" ]; then
+        THERMOPRINT_ASSETS="$SCRIPT_DIR/../../assets"
+    fi
+    if [ -n "${THERMOPRINT_ASSETS:-}" ]; then
+        export THERMOPRINT_ASSETS
+    fi
+fi
+
+if [ -x "$SCRIPT_DIR/thermoprint" ]; then
+    exec "$SCRIPT_DIR/thermoprint" "$@"
+fi
+exec thermoprint "$@"

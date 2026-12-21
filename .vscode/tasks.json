@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: host",
+      "type": "shell",
+      "command": "make -j",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "test: unit + protocols + fake printer",
+      "type": "shell",
+      "command": "make test",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "preview: render 320x170 screenshots",
+      "type": "shell",
+      "command": "make preview",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: CardputerZero (aarch64)",
+      "type": "shell",
+      "command": "make device",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "package: deb",
+      "type": "shell",
+      "command": "make deb",
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}
