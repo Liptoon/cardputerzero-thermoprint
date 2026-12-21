@@ -12,7 +12,9 @@
       "store/screenshots/01-start-graphite-pl.png",
       "store/screenshots/02-text-edit-pl.png",
       "store/screenshots/03-text-preview-pl.png",
-      "store/screenshots/04-image-graphite-pl.png"
+      "store/screenshots/04-image-graphite-pl.png",
+      "store/screenshots/05-settings-graphite-pl.png",
+      "store/screenshots/06-print-progress-pl.png"
     ],
     "icon": "applaunch/share/images/thermoprint.png",
     "license": "MIT",

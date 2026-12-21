@@ -7,7 +7,7 @@ Portal: <https://dev.cardputer.cc/#/upload>
 
 ## Package
 
-- Debian package path: `dist/thermoprint_0.4.1_arm64.deb` (built 2026-12-20 with the AArch64 cross toolchain)
+- Debian package path: `dist/thermoprint_0.4.1_arm64.deb` (built 2026-12-21 with the AArch64 cross toolchain)
 - Package: `thermoprint`
 - Version: `0.4.1`
 - Architecture: `arm64`
@@ -40,8 +40,8 @@ Portal: <https://dev.cardputer.cc/#/upload>
 - Screenshot 2 (320 x 170): `store/screenshots/02-text-edit-pl.png`
 - Screenshot 3 (320 x 170): `store/screenshots/03-text-preview-pl.png`
 - Screenshot 4 (320 x 170): `store/screenshots/04-image-graphite-pl.png`
-- Optional screenshot 5 (portal supports up to 6): not provided
-- Optional screenshot 6 (portal supports up to 6): not provided
+- Screenshot 5 (320 x 170): `store/screenshots/05-settings-graphite-pl.png`
+- Screenshot 6 (320 x 170): `store/screenshots/06-print-progress-pl.png`
 
 ## Preflight
 
@@ -51,7 +51,7 @@ Portal: <https://dev.cardputer.cc/#/upload>
 - [x] APPLaunch `.desktop`, executable, and PNG icon exist inside the package.
 - [x] Package name ownership and update version are valid.
 - [x] Listing copy and categories have been reviewed.
-- [x] Four clean 320 x 170 baseline screenshots exist.
+- [x] Six clean 320 x 170 screenshots exist.
 - [x] No credentials, tokens, or private server details are embedded.
 - [ ] The user explicitly approved external submission.
 
