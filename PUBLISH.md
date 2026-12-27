@@ -53,12 +53,12 @@ Portal: <https://dev.cardputer.cc/#/upload>
 - [x] Listing copy and categories have been reviewed.
 - [x] Six clean 320 x 170 screenshots exist.
 - [x] No credentials, tokens, or private server details are embedded.
-- [ ] The user explicitly approved external submission.
+- [x] The user explicitly approved external submission.
 
 ## Submission Result
 
-- Status: `not submitted`
-- Submitted at: not submitted
+- Status: `PR open - waiting for device video comment and maintainer review`
+- Submitted at: 2026-12-27
 - Portal message: none
 - Actions URL: none
-- Tracking or pull-request URL: none
+- Tracking or pull-request URL: https://github.com/CardputerZero/packages/pull/2028
