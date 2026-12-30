@@ -29,7 +29,7 @@
       "microphone": false,
       "imu": false,
       "network": false,
-      "additional_hardware": false,
+      "additional_hardware": true,
       "background_service": false,
       "external_display": false
     },

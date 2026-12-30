@@ -30,7 +30,7 @@ Portal: <https://dev.cardputer.cc/#/upload>
 - License: `MIT` (own code); DejaVu and Inter fonts keep their bundled licenses in `assets/fonts/`; Lucide UI icons are ISC
 - Share code: `THPR`
 - Author: `Publius` (GitHub `Liptoon`)
-- Permissions: camera, microphone, IMU, network, additional hardware, background service and external display all `false`
+- Permissions: `additional_hardware: true`; camera, microphone, IMU, network, background service and external display `false`
 
 ## Assets
 
